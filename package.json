@@ -1,0 +1,17 @@
+{
+  "name": "smartpark-ai",
+  "version": "1.0.0",
+  "description": "SmartPark AI - Intelligent Parking and Traffic Management System",
+  "main": "app.js",
+  "scripts": {
+    "dev": "npx -y http-server -p 8080"
+  },
+  "keywords": [
+    "smart-city",
+    "parking",
+    "ai",
+    "traffic"
+  ],
+  "author": "Antigravity",
+  "license": "ISC"
+}

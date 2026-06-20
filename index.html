@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartPark AI - Intelligent Parking & Traffic Management System</title>
+  <meta name="description" content="AI-powered parking predictions, real-time slot bookings, and smart traffic routing for modern university campuses and smart cities.">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Chart.js for premium analytics graphs -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dark-theme">
+
+  <!-- Core App Container -->
+  <div id="app-container">
+
+    <!-- Global Header -->
+    <header class="glass-panel" id="app-header">
+      <div class="logo" id="logo-block">
+        <i data-lucide="parking-circle"></i>
+        <span>SmartPark AI</span>
+      </div>
+
+      <!-- Live Indicators -->
+      <div style="display: flex; align-items: center; gap: 15px; margin-left: 20px;">
+        <span class="event-badge" id="header-event-badge">
+          <i data-lucide="sparkles"></i>
+          EVENT MODE ACTIVE
+        </span>
+      </div>
+
+      <!-- Header actions, notifications, login status -->
+      <div class="header-actions">
+        <!-- Light / Dark Mode Toggle -->
+        <button class="glass-button" id="theme-toggle-btn" title="Toggle Theme">
+          <i data-lucide="sun" id="theme-icon-light" style="display:none;"></i>
+          <i data-lucide="moon" id="theme-icon-dark"></i>
+        </button>
+
+        <!-- Notification Bell -->
+        <div class="notification-bell glass-panel" id="header-bell-btn" style="padding: 10px; display: none;">
+          <i data-lucide="bell"></i>
+          <span class="notification-badge" id="bell-badge-count">3</span>
+        </div>
+
+        <!-- User Info block -->
+        <div id="header-user-badge" style="display: flex; align-items: center; gap: 10px;">
+          <span id="header-user-name" style="font-weight: 600; font-size: 0.9rem;">System Admin</span>
+          <div class="user-avatar" id="avatar-circle">S</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- App Body (Sidebar Navigation + Main Area) -->
+    <div class="app-layout">
+
+      <!-- Navigation Sidebar (Hidden on landing page/auth page, visible when logged in) -->
+      <aside class="sidebar glass-panel" id="app-sidebar" style="display: none;">
+        <div class="sidebar-nav">
+          <div class="sidebar-link active" data-target="dashboard-section" id="nav-dashboard">
+            <i data-lucide="layout-dashboard"></i>
+            <span>Dashboard</span>
+          </div>
+          <div class="sidebar-link" data-target="map-section" id="nav-map">
+            <i data-lucide="map"></i>
+            <span>Campus Digital Twin</span>
+          </div>
+          <div class="sidebar-link" data-target="recommendation-section" id="nav-rec">
+            <i data-lucide="sparkles"></i>
+            <span>AI Recommendation</span>
+          </div>
+          <div class="sidebar-link" data-target="reservation-section" id="nav-res">
+            <i data-lucide="calendar-check"></i>
+            <span>Reservations</span>
+          </div>
+          <div class="sidebar-link" data-target="traffic-section" id="nav-traffic">
+            <i data-lucide="activity"></i>
+            <span>Traffic Control</span>
+          </div>
+          <div class="sidebar-link" data-target="analytics-section" id="nav-analytics">
+            <i data-lucide="bar-chart-3"></i>
+            <span>Analytics Dashboard</span>
+          </div>
+          <div class="sidebar-link" data-target="notifications-section" id="nav-notifications">
+            <i data-lucide="bell-ring"></i>
+            <span>Notification Center</span>
+          </div>
+          <div class="sidebar-link" data-target="judging-section" id="nav-judging" style="border-top: 1px solid var(--border-glass); padding-top: 15px; margin-top: 10px;">
+            <i data-lucide="trophy" style="color: var(--secondary);"></i>
+            <span>Why SmartPark AI?</span>
+          </div>
+          <div class="sidebar-link" data-target="admin-section" id="nav-admin" style="display: none;">
+            <i data-lucide="shield-check"></i>
+            <span>Admin Dashboard</span>
+          </div>
+        </div>
+
+        <!-- Sidebar footer -->
+        <div class="sidebar-user" id="sidebar-user-block">
+          <div class="user-avatar" id="sidebar-avatar">U</div>
+          <div class="user-info">
+            <span class="user-name" id="sidebar-username">User</span>
+            <span class="user-role" id="sidebar-role">Student</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Contents Router -->
+      <main class="main-content">
+
+        <!-- 1. LANDING PAGE SECTION -->
+        <section class="app-section active" id="landing-section">
+          <div class="hero">
+            <div class="hero-text">
+              <div class="hero-tag">
+                <i data-lucide="sparkles"></i> AI-Powered Campus Digital Twin & Mobility
+              </div>
+              <h1>Optimize Campus Mobility with <span>SmartPark AI</span></h1>
+              <p>Say goodbye to parking frustration. SmartPark AI uses a Campus Digital Twin model, real-time walking path routing, and smart event scheduling to find the absolute best parking slot for your destination in seconds.</p>
+              <div class="hero-buttons">
+                <button class="glass-button" id="landing-cta-find">
+                  <i data-lucide="navigation"></i> Enter Campus Dashboard
+                </button>
+                <button class="glass-button secondary" id="landing-cta-demo">
+                  <i data-lucide="play"></i> Try Sandbox Demo
+                </button>
+              </div>
+            </div>
+            <div class="hero-visual">
+              <div class="hero-visual-card glass-panel">
+                <div class="hero-visual-circle"></div>
+                <div style="z-index: 2; text-align: center; padding: 20px;">
+                  <i data-lucide="cpu" style="width: 80px; height: 80px; color: var(--primary); margin-bottom: 20px;"></i>
+                  <h3>AI Core Engine Active</h3>
+                  <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 5px;">Predicting 92% occupancy in Science Block within 20 mins.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project Stats Counter -->
+          <div class="overview-stats">
+            <div class="landing-stat-card glass-panel">
+              <div class="landing-stat-num" id="landing-stat-time">35%</div>
+              <div class="landing-stat-label">Commute Time Saved</div>
+            </div>
+            <div class="landing-stat-card glass-panel">
+              <div class="landing-stat-num" id="landing-stat-co2">2.4 Tons</div>
+              <div class="landing-stat-label">CO2 Emissions Reduced</div>
+            </div>
+            <div class="landing-stat-card glass-panel">
+              <div class="landing-stat-num" id="landing-stat-efficiency">98%</div>
+              <div class="landing-stat-label">Parking Utilization</div>
+            </div>
+            <div class="landing-stat-card glass-panel">
+              <div class="landing-stat-num" id="landing-stat-fuel">150 Gal</div>
+              <div class="landing-stat-label">Fuel Saved Daily</div>
+            </div>
+          </div>
+
+          <!-- Features Grid -->
+          <div class="features-header">
+            <h2>Hackathon Edition Smart City Features</h2>
+            <p style="color: var(--text-muted);">Equipped with advanced machine learning models and dynamic IoT triggers.</p>
+          </div>
+
+          <div class="features-grid">
+            <div class="feature-card glass-panel">
+              <div class="feature-icon"><i data-lucide="map"></i></div>
+              <h3>Campus Digital Twin</h3>
+              <p style="color: var(--text-muted); font-size: 0.9rem;">High-fidelity canvas layout mapping buildings, walking paths, vehicle positions, and traffic flows in real-time.</p>
+            </div>
+            <div class="feature-card glass-panel">
+              <div class="feature-icon"><i data-lucide="calendar"></i></div>
+              <h3>Smart Event Mode</h3>
+              <p style="color: var(--text-muted); font-size: 0.9rem;">Predicts peak surges for campus ceremonies and games. Dynamically allocates Zone D overflow parking.</p>
+            </div>
+            <div class="feature-card glass-panel">
+              <div class="feature-icon"><i data-lucide="search"></i></div>
+              <h3>Lost Vehicle Finder</h3>
+              <p style="color: var(--text-muted); font-size: 0.9rem;">Enter your license plate number to trace your vehicle and highlight its coordinates instantly on the campus twin map.</p>
+            </div>
+            <div class="feature-card glass-panel">
+              <div class="feature-icon"><i data-lucide="route"></i></div>
+              <h3>Emergency Route</h3>
+              <p style="color: var(--text-muted); font-size: 0.9rem;">Reroutes traffic, frees up security lanes automatically, and displays countdown response sirens.</p>
+            </div>
+            <div class="feature-card glass-panel">
+              <div class="feature-icon"><i data-lucide="leaf"></i></div>
+              <h3>Eco Score Card</h3>
+              <p style="color: var(--text-muted); font-size: 0.9rem;">Earn ecological footprint points by minimizing fuel wasting search circles.</p>
+            </div>
+            <div class="feature-card glass-panel">
+              <div class="feature-icon"><i data-lucide="trophy"></i></div>
+              <h3>Judging Pitch Deck</h3>
+              <p style="color: var(--text-muted); font-size: 0.9rem;">Integrated panel detailing target problems, innovation highlights, social metrics, and future roadmaps.</p>
+            </div>
+          </div>
+
+          <!-- Landing Page CTA -->
+          <div class="cta-banner glass-panel">
+            <h2>Ready to Transform Campuses and Smart Cities?</h2>
+            <p>Deploy SmartPark AI for universities, airports, office complexes, or hospitals to eliminate congestion and drive eco-efficiency.</p>
+            <button class="glass-button" id="landing-cta-register">
+              <i data-lucide="log-in"></i> Sign In to SmartPark AI
+            </button>
+          </div>
+        </section>
+
+
+
+        <!-- 3. SMART PARKING DASHBOARD -->
+        <section class="app-section" id="dashboard-section">
+          <div class="chart-header" style="margin-bottom: 20px;">
+            <h2>Campus Parking Dashboard</h2>
+            <div class="glass-panel" style="padding: 6px 15px; font-size: 0.85rem; font-weight: bold;" id="live-time-ticker">
+              Live Status: Active
+            </div>
+          </div>
+
+          <!-- Metrics Row -->
+          <div class="dashboard-grid">
+            <div class="stats-card glass-panel">
+              <div class="stats-card-icon bg-primary"><i data-lucide="square-parking"></i></div>
+              <div class="stats-card-info">
+                <span class="stats-card-title">Total Slots</span>
+                <span class="stats-card-value" id="dash-total-slots">40</span>
+              </div>
+            </div>
+            <div class="stats-card glass-panel">
+              <div class="stats-card-icon bg-available"><i data-lucide="check-circle-2"></i></div>
+              <div class="stats-card-info">
+                <span class="stats-card-title">Available</span>
+                <span class="stats-card-value" id="dash-avail-slots">18</span>
+              </div>
+            </div>
+            <div class="stats-card glass-panel">
+              <div class="stats-card-icon bg-occupied"><i data-lucide="x-circle"></i></div>
+              <div class="stats-card-info">
+                <span class="stats-card-title">Occupied</span>
+                <span class="stats-card-value" id="dash-occ-slots">18</span>
+              </div>
+            </div>
+            <div class="stats-card glass-panel">
+              <div class="stats-card-icon bg-reserved"><i data-lucide="bookmark-check"></i></div>
+              <div class="stats-card-info">
+                <span class="stats-card-title">Reserved</span>
+                <span class="stats-card-value" id="dash-res-slots">4</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Event Mode Control Card -->
+          <div class="glass-panel" style="padding: 25px; margin-bottom: 30px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border: 1px solid var(--border-glass-glow);">
+            <div style="display:flex; align-items:center; gap:20px;">
+              <div class="stats-card-icon bg-reserved" style="background: linear-gradient(135deg, #f59e0b, #ef4444);"><i data-lucide="calendar"></i></div>
+              <div>
+                <h3 style="font-size: 1.15rem;">Smart Event Mode Simulator</h3>
+                <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 3px;">Toggle to simulate a high-crowd campus event (e.g., Graduation / Game Day). See AI forecast changes, capacity predictions, and recommended overflow parking suggestions.</p>
+              </div>
+            </div>
+            <button class="glass-button" id="event-mode-toggle-btn" style="flex-shrink: 0; min-width: 140px;">
+              <i data-lucide="toggle-left"></i> Activate Event
+            </button>
+          </div>
+
+          <!-- Mid Section: Charts & Analytics -->
+          <div class="charts-row">
+            <div class="chart-container-card glass-panel">
+              <div class="chart-header">
+                <span class="chart-title">Parking Utilization & Peak Hours</span>
+                <span class="stats-card-title" id="dash-utilization-pct">Utilization: 55%</span>
+              </div>
+              <div style="position: relative; flex: 1;">
+                <canvas id="dashboard-util-chart"></canvas>
+              </div>
+            </div>
+
+            <!-- AI Predictive Occupancy -->
+            <div class="chart-container-card glass-panel">
+              <div class="chart-header">
+                <span class="chart-title"><i data-lucide="brain-circuit" style="color: var(--primary); vertical-align: middle; margin-right: 4px;"></i> AI Predictions</span>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 15px; margin-top: 10px;">
+                <div class="glass-panel" style="padding: 12px; border-left: 4px solid var(--primary);">
+                  <div style="font-size: 0.85rem; font-weight: bold; color: var(--text-muted);">PREDICTIVE ALERT</div>
+                  <div style="font-size: 0.9rem; font-weight: bold; margin-top: 4px;" id="ai-predictive-insight">
+                    Science Block will be 92% full within 20 minutes.
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <span style="font-size: 0.8rem; font-weight: bold; color: var(--text-muted);">Occupancy Forecasting:</span>
+                  <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 8px;">
+                    <div>
+                      <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 3px;">
+                        <span>In 15 Minutes</span>
+                        <span id="pred-15m-val">68%</span>
+                      </div>
+                      <div style="height: 8px; background: rgba(255,255,255,0.05); border-radius: 4px; overflow: hidden;">
+                        <div id="pred-15m-bar" style="height: 100%; width: 68%; background: var(--primary);"></div>
+                      </div>
+                    </div>
+                    <div>
+                      <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 3px;">
+                        <span>In 30 Minutes</span>
+                        <span id="pred-30m-val">82%</span>
+                      </div>
+                      <div style="height: 8px; background: rgba(255,255,255,0.05); border-radius: 4px; overflow: hidden;">
+                        <div id="pred-30m-bar" style="height: 100%; width: 82%; background: var(--primary);"></div>
+                      </div>
+                    </div>
+                    <div>
+                      <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 3px;">
+                        <span>In 1 Hour</span>
+                        <span id="pred-60m-val">45%</span>
+                      </div>
+                      <div style="height: 8px; background: rgba(255,255,255,0.05); border-radius: 4px; overflow: hidden;">
+                        <div id="pred-60m-bar" style="height: 100%; width: 45%; background: var(--secondary);"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Eco Score Dashboard & Sustainability Metrics -->
+          <div class="chart-container-card glass-panel" style="min-height: auto;">
+            <div class="chart-header">
+              <span class="chart-title"><i data-lucide="leaf" style="color: var(--color-available); vertical-align: middle; margin-right: 4px;"></i> Eco Score Dashboard</span>
+              <span style="font-size: 0.85rem; font-weight: bold; color: var(--color-available);" id="eco-score-grade">Grade: A+</span>
+            </div>
+            <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 15px;">SmartPark AI reduces idling emissions and search loops. Keep saving fuel to improve campus ratings!</p>
+            <div class="eco-widget-grid">
+              <div class="eco-metric-box">
+                <i data-lucide="clock" class="eco-metric-icon"></i>
+                <div class="eco-metric-val" id="eco-time-saved">482 Mins</div>
+                <div class="eco-metric-lbl">Total Time Saved</div>
+              </div>
+              <div class="eco-metric-box">
+                <i data-lucide="fuel" class="eco-metric-icon"></i>
+                <div class="eco-metric-val" id="eco-fuel-saved">34.5 Gal</div>
+                <div class="eco-metric-lbl">Total Fuel Saved</div>
+              </div>
+              <div class="eco-metric-box">
+                <i data-lucide="co2" class="eco-metric-icon" style="color: #06b6d4;"></i>
+                <div class="eco-metric-val" id="eco-co2-saved" style="color: #06b6d4;">306 Kg</div>
+                <div class="eco-metric-lbl">CO2 Saved</div>
+              </div>
+              <div class="eco-metric-box">
+                <i data-lucide="award" class="eco-metric-icon" style="color: var(--primary);"></i>
+                <div class="eco-metric-val" id="eco-sustain-score" style="color: var(--primary);">94</div>
+                <div class="eco-metric-lbl">Sustainability Score</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- 4. INTERACTIVE PARKING MAP (CAMPUS DIGITAL TWIN) -->
+        <section class="app-section" id="map-section">
+          <div class="map-view-container">
+            <div class="map-card glass-panel">
+              <div class="map-controls">
+                <h3>Campus Digital Twin Simulation Map</h3>
+                <div class="map-legend">
+                  <div class="legend-item"><div class="legend-color" style="background: var(--color-available);"></div><span>Available</span></div>
+                  <div class="legend-item"><div class="legend-color" style="background: var(--color-occupied);"></div><span>Occupied</span></div>
+                  <div class="legend-item"><div class="legend-color" style="background: var(--color-reserved);"></div><span>Reserved</span></div>
+                  <div class="legend-item"><div class="legend-color" style="background: var(--color-recommended);"></div><span>AI Recommended</span></div>
+                </div>
+              </div>
+
+              <!-- Location & Destination selectors -->
+              <div class="glass-panel" style="padding: 15px; display: flex; flex-wrap: wrap; gap: 15px; border-radius: var(--radius-md); margin-top: 5px;">
+                <div style="flex: 1; min-width: 200px;" class="form-group">
+                  <label for="map-select-loc" style="font-size:0.75rem; font-weight:bold; color:var(--text-muted);">Set Your Location</label>
+                  <select id="map-select-loc" class="glass-select" style="padding: 8px 12px; font-size: 0.85rem;">
+                    <option value="gate-1">Campus Entrance Gate 1</option>
+                    <option value="gate-2">Campus Entrance Gate 2</option>
+                    <option value="auditorium">Near Auditorium</option>
+                    <option value="dorm">Near Hostels</option>
+                  </select>
+                </div>
+
+                <div style="flex: 1; min-width: 200px;" class="form-group">
+                  <label for="map-select-dest" style="font-size:0.75rem; font-weight:bold; color:var(--text-muted);">Set Destination Building</label>
+                  <select id="map-select-dest" class="glass-select" style="padding: 8px 12px; font-size: 0.85rem;">
+                    <option value="" disabled selected>-- Select Building --</option>
+                    <option value="Library">Library Block</option>
+                    <option value="Science Block">Science Block</option>
+                    <option value="Administration Block">Administration Block</option>
+                    <option value="Auditorium">Auditorium Hall</option>
+                    <option value="Hostel">Hostel Complex</option>
+                    <option value="Cafeteria">Campus Cafeteria</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="map-controls" style="border-top: 1px solid var(--border-glass); padding-top: 10px; margin-top: 5px;">
+                <div style="display: flex; gap: 10px;">
+                  <button class="glass-button active" id="map-layer-normal">Digital Twin View</button>
+                  <button class="glass-button" id="map-layer-heatmap">Traffic Heatmap</button>
+                </div>
+                <div style="font-size: 0.85rem; font-weight: 500; display: flex; align-items: center; gap: 6px;">
+                  <span id="emergency-map-indicator" style="display:none; color: var(--color-occupied); font-weight:bold;">
+                    <i data-lucide="alert-triangle" style="animation: pulse-ring 1s infinite; vertical-align: middle;"></i>
+                    Emergency Overrides Active
+                  </span>
+                </div>
+              </div>
+
+              <!-- Interactive Canvas -->
+              <div class="map-canvas-container">
+                <canvas id="parking-map-canvas" width="800" height="500"></canvas>
+              </div>
+            </div>
+
+            <!-- Slot Details / AI Destination Routing sidebar -->
+            <div class="map-sidebar">
+              <!-- Destination Stats (Populated dynamically) -->
+              <div class="slot-detail-card glass-panel" id="map-destination-stats" style="display: none; border: 1px solid var(--border-glass-glow);">
+                <h4 style="color: var(--secondary); margin-bottom: 15px;"><i data-lucide="navigation" style="width:18px; vertical-align:middle;"></i> Target Routing</h4>
+                <div style="display:flex; flex-direction:column; gap:12px; font-size: 0.85rem;">
+                  <div style="display:flex; justify-content:space-between;">
+                    <span style="color:var(--text-muted);">Best Parking Slot:</span>
+                    <strong id="twin-stat-slot" style="color:var(--color-recommended);">B12</strong>
+                  </div>
+                  <div style="display:flex; justify-content:space-between;">
+                    <span style="color:var(--text-muted);">Walking Distance:</span>
+                    <strong id="twin-stat-dist">120 m</strong>
+                  </div>
+                  <div style="display:flex; justify-content:space-between;">
+                    <span style="color:var(--text-muted);">Estimated Walk:</span>
+                    <strong id="twin-stat-time">2.0 Mins</strong>
+                  </div>
+                  <div style="display:flex; justify-content:space-between;">
+                    <span style="color:var(--text-muted);">AI Confidence:</span>
+                    <strong id="twin-stat-confidence" style="color:var(--color-available);">98%</strong>
+                  </div>
+                  <div style="border-top:1px solid var(--border-glass); padding-top:10px; margin-top:5px;">
+                    <span style="font-weight:bold; font-size:0.8rem; color:var(--text-muted);">AI RECOMMENDATION LOGIC:</span>
+                    <p id="twin-stat-reason" style="font-size:0.75rem; color:var(--text-muted); margin-top:4px; line-height:1.3;">Optimized shade cell B12 provides closest pathing to Library entrances and bypasses Gate 2 road congestion.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Lost Vehicle Finder Card -->
+              <div class="glass-panel" style="padding: 20px;">
+                <h4 style="margin-bottom: 12px;"><i data-lucide="search" style="color: var(--primary); vertical-align:middle; margin-right:4px;"></i> Lost Vehicle Finder</h4>
+                <p style="color: var(--text-muted); font-size: 0.75rem; margin-bottom: 12px;">Type your license plate number to find where your vehicle is parked on the campus digital twin.</p>
+                <div class="form-group" style="gap: 8px;">
+                  <input type="text" id="map-search-plate" class="glass-input" style="padding: 8px 12px; font-size:0.85rem;" placeholder="e.g. STU-992">
+                  <button class="glass-button" id="map-btn-find-vehicle" style="width:100%; padding: 8px;">
+                    <i data-lucide="map-pin"></i> Find Vehicle
+                  </button>
+                </div>
+              </div>
+
+              <!-- Standard detail card -->
+              <div class="slot-detail-card glass-panel" id="map-slot-details">
+                <h4 style="margin-bottom: 10px;">Select a Slot</h4>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Click on any parking slot on the interactive map grid to view properties, reserve the spot, or trigger simulation controls.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- 5. AI SMART RECOMMENDATION ENGINE -->
+        <section class="app-section" id="recommendation-section">
+          <div class="chart-header" style="margin-bottom: 20px;">
+            <h2>AI Smart Recommendation Engine</h2>
+          </div>
+
+          <div class="recommendation-panel">
+            <!-- Form Card -->
+            <div class="rec-form-card glass-panel">
+              <h3 style="margin-bottom: 15px;">Optimize Preferences</h3>
+              <div class="form-group">
+                <label for="rec-pref-distance">Prioritize Proximity To</label>
+                <select id="rec-pref-distance" class="glass-select">
+                  <option value="building-a">Central Science Block</option>
+                  <option value="building-b">University Library</option>
+                  <option value="building-c">Student Union Hall</option>
+                  <option value="building-d">Engineering Labs</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="rec-pref-factor">AI Optimization Strategy</label>
+                <select id="rec-pref-factor" class="glass-select">
+                  <option value="distance">Shortest Walking Time</option>
+                  <option value="traffic">Least Congested Route</option>
+                  <option value="eco">Max Eco Score (Eco Route)</option>
+                  <option value="shade">Covered Parking Block Only</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 0.85rem; color: var(--text-muted);">
+                  <input type="checkbox" id="rec-pref-ev" style="accent-color: var(--primary);">
+                  Only show EV charging slots
+                </label>
+              </div>
+              <button class="glass-button" id="rec-btn-calculate" style="width: 100%;">
+                <i data-lucide="sparkles"></i> Generate AI Recommendation
+              </button>
+            </div>
+
+            <!-- Result Card -->
+            <div class="rec-result-card glass-panel" id="rec-result-container">
+              <div>
+                <h3 style="color: var(--secondary);">AI Optimized Parking Slot</h3>
+                <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 5px;">Based on current traffic, your location, and chosen building path.</p>
+              </div>
+
+              <div class="rec-slot-output">
+                <div class="rec-slot-id" id="rec-slot-output-id">B12</div>
+                <div style="font-size: 0.9rem; font-weight: bold; margin-top: 5px;" id="rec-slot-output-block">Block B - Premium Slot</div>
+              </div>
+
+              <div>
+                <div class="rec-meta" style="margin-bottom: 20px;">
+                  <div>
+                    <div style="font-size: 1.25rem; font-weight: 800;" id="rec-val-time">2 Mins</div>
+                    <div style="font-size: 0.75rem; color: var(--text-muted);">Walking Time</div>
+                  </div>
+                  <div style="border-left: 1px solid var(--border-glass);"></div>
+                  <div>
+                    <div style="font-size: 1.25rem; font-weight: 800;" id="rec-val-distance">120m</div>
+                    <div style="font-size: 0.75rem; color: var(--text-muted);">Distance</div>
+                  </div>
+                  <div style="border-left: 1px solid var(--border-glass);"></div>
+                  <div>
+                    <div style="font-size: 1.25rem; font-weight: 800; color: var(--color-available);" id="rec-val-score">96%</div>
+                    <div style="font-size: 0.75rem; color: var(--text-muted);">AI Match Score</div>
+                  </div>
+                </div>
+
+                <!-- Confidence reason box -->
+                <div class="glass-panel" style="padding: 10px; font-size: 0.75rem; color: var(--text-muted); margin-bottom: 15px; border-radius: var(--radius-sm);">
+                  <strong style="color:var(--text-primary)">Recommendation Logic:</strong>
+                  <span id="rec-val-reason">Recommended due to walking optimization metrics, EV availability, and light entry corridor traffic index.</span>
+                </div>
+
+                <div style="display: flex; gap: 10px;">
+                  <button class="glass-button" style="flex: 1;" id="rec-btn-reserve">
+                    <i data-lucide="calendar-plus"></i> Reserve B12
+                  </button>
+                  <button class="glass-button secondary" id="rec-btn-navigate">
+                    <i data-lucide="map-pin"></i> Navigate
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- 6. PARKING RESERVATION SYSTEM -->
+        <section class="app-section" id="reservation-section">
+          <div class="reservation-container">
+            <!-- Book Slot Form -->
+            <div class="booking-form-card glass-panel">
+              <h3 style="margin-bottom: 20px;">Book Parking Slot</h3>
+              <form id="reservation-form">
+                <div class="form-group">
+                  <label for="res-slot-id">Selected Slot</label>
+                  <input type="text" id="res-slot-id" class="glass-input" placeholder="Click map or AI recommend" required readonly>
+                </div>
+                <div class="form-group">
+                  <label for="res-duration">Duration (Hours)</label>
+                  <select id="res-duration" class="glass-select">
+                    <option value="1">1 Hour</option>
+                    <option value="2">2 Hours</option>
+                    <option value="4">4 Hours</option>
+                    <option value="8">8 Hours</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="res-vehicle-plate">Vehicle License Plate</label>
+                  <input type="text" id="res-vehicle-plate" class="glass-input" placeholder="ABC-1234" required>
+                </div>
+                <button type="submit" class="glass-button" style="width: 100%; margin-top: 10px;">
+                  <i data-lucide="check"></i> Confirm Reservation
+                </button>
+              </form>
+            </div>
+
+            <!-- Booking History & Active Reservations -->
+            <div class="booking-history-card glass-panel">
+              <h3 style="margin-bottom: 20px;">Active & Past Bookings</h3>
+              <div class="app-table-container">
+                <table class="app-table" id="booking-history-table">
+                  <thead>
+                    <tr>
+                      <th>Slot</th>
+                      <th>Plate</th>
+                      <th>Booked Time</th>
+                      <th>Duration</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="booking-history-tbody">
+                    <!-- Dynamic bookings filled in JavaScript -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- 7. TRAFFIC MONITORING DASHBOARD -->
+        <section class="app-section" id="traffic-section">
+          <div class="traffic-grid">
+            <div class="chart-container-card glass-panel">
+              <div class="chart-header">
+                <span class="chart-title">Real-Time Traffic Flow & Congestion Zones</span>
+                <span class="badge-occupied" id="traffic-status-label" style="background: rgba(239, 68, 68, 0.15); color: var(--color-occupied); border: 1px solid var(--color-occupied); padding: 2px 8px; border-radius: 20px; font-size: 0.75rem;">Congestion Detected</span>
+              </div>
+              <div style="position: relative; flex: 1;">
+                <canvas id="traffic-flow-chart"></canvas>
+              </div>
+            </div>
+
+            <!-- Emergency Vehicle simulator control panel -->
+            <div class="emergency-card glass-panel">
+              <div class="emergency-pulse-icon">
+                <i data-lucide="ambulance"></i>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h3>Emergency Route Optimization</h3>
+                <!-- Response Timer Display -->
+                <div class="emergency-timer-text" id="emergency-response-timer" style="display:none;">00:00</div>
+              </div>
+              <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 8px; line-height: 1.4;">Simulate emergency vehicles (ambulances, security, police) approaching campus gates. The system calculates routes, alters parking block layouts, overrides digital traffic lights, and updates staff monitors instantly.</p>
+              
+              <div class="form-group" style="margin-top: 20px;">
+                <label for="emergency-select-vehicle">Select Emergency Vehicle</label>
+                <select id="emergency-select-vehicle" class="glass-select">
+                  <option value="ambulance">Campus Ambulance (AMB-78)</option>
+                  <option value="fire-truck">City Fire Engine (ENG-12)</option>
+                  <option value="police">Security Patrol (SEC-04)</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin-top: 10px;">
+                <label for="emergency-select-dest">Target Destination Block</label>
+                <select id="emergency-select-dest" class="glass-select">
+                  <option value="Block A">Block A (Science Center)</option>
+                  <option value="Block B">Block B (Library Quad)</option>
+                  <option value="Block C">Block C (Administration Shade)</option>
+                </select>
+              </div>
+              <button class="glass-button" id="emergency-simulate-btn" style="width: 100%; margin-top: 15px; background: var(--color-occupied); border-color: var(--color-occupied);">
+                <i data-lucide="alert-circle"></i> Trigger Emergency Override
+              </button>
+            </div>
+          </div>
+
+          <!-- Real-Time Traffic Alerts Log -->
+          <div class="glass-panel" style="margin-top: 25px; padding: 25px;">
+            <h3 style="margin-bottom: 15px;">Dynamic Traffic Warnings</h3>
+            <div class="app-table-container">
+              <table class="app-table" id="traffic-alerts-table">
+                <thead>
+                  <tr>
+                    <th>Alert Type</th>
+                    <th>Location</th>
+                    <th>Density</th>
+                    <th>Alert Time</th>
+                    <th>System Recommendation</th>
+                  </tr>
+                </thead>
+                <tbody id="traffic-alerts-tbody">
+                  <!-- JS generated list -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- 8. PARKING ANALYTICS DASHBOARD -->
+        <section class="app-section" id="analytics-section">
+          <div class="chart-header" style="margin-bottom: 25px;">
+            <h2>Historical Parking Analytics</h2>
+            <div style="display: flex; gap: 10px;">
+              <button class="glass-button active" id="analytics-range-daily">Daily</button>
+              <button class="glass-button" id="analytics-range-weekly">Weekly</button>
+              <button class="glass-button" id="analytics-range-monthly">Monthly</button>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:20px; margin-bottom:25px;">
+            <div class="stats-card glass-panel" style="padding: 15px;">
+              <div class="stats-card-icon bg-primary" style="width:40px; height:40px; font-size:1.1rem;"><i data-lucide="trending-up"></i></div>
+              <div class="stats-card-info">
+                <span class="stats-card-title" style="font-size:0.7rem;">Parking Efficiency</span>
+                <span class="stats-card-value" style="font-size:1.3rem;">94.2%</span>
+              </div>
+            </div>
+            <div class="stats-card glass-panel" style="padding: 15px;">
+              <div class="stats-card-icon bg-available" style="width:40px; height:40px; font-size:1.1rem;"><i data-lucide="clock"></i></div>
+              <div class="stats-card-info">
+                <span class="stats-card-title" style="font-size:0.7rem;">Average Turnover</span>
+                <span class="stats-card-value" style="font-size:1.3rem;">3.2 Hrs</span>
+              </div>
+            </div>
+            <div class="stats-card glass-panel" style="padding: 15px;">
+              <div class="stats-card-icon bg-reserved" style="width:40px; height:40px; font-size:1.1rem;"><i data-lucide="gauge"></i></div>
+              <div class="stats-card-info">
+                <span class="stats-card-title" style="font-size:0.7rem;">Peak Utilization Hour</span>
+                <span class="stats-card-value" style="font-size:1.3rem;">12:30 PM</span>
+              </div>
+            </div>
+            <div class="stats-card glass-panel" style="padding: 15px;">
+              <div class="stats-card-icon bg-occupied" style="width:40px; height:40px; font-size:1.1rem;"><i data-lucide="alert-triangle"></i></div>
+              <div class="stats-card-info">
+                <span class="stats-card-title" style="font-size:0.7rem;">Weekly Infractions</span>
+                <span class="stats-card-value" style="font-size:1.3rem;">4 cases</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="charts-row">
+            <div class="chart-container-card glass-panel">
+              <div class="chart-header">
+                <span class="chart-title">Daily Occupancy Trends</span>
+              </div>
+              <div style="position: relative; flex: 1;">
+                <canvas id="analytics-daily-chart"></canvas>
+              </div>
+            </div>
+            <div class="chart-container-card glass-panel">
+              <div class="chart-header">
+                <span class="chart-title">Weekly Peak Hours & Day Analysis</span>
+              </div>
+              <div style="position: relative; flex: 1;">
+                <canvas id="analytics-weekly-chart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="chart-container-card glass-panel" style="min-height: auto; margin-top: 25px;">
+            <h3 style="margin-bottom: 15px;">Monthly Parking Space Utilization Summary</h3>
+            <div style="position: relative; height: 250px;">
+              <canvas id="analytics-monthly-chart"></canvas>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- 9. NOTIFICATION CENTER -->
+        <section class="app-section" id="notifications-section">
+          <div class="chart-header" style="margin-bottom: 25px;">
+            <h2>System Notification Center</h2>
+            <button class="glass-button secondary" id="notif-clear-btn">
+              <i data-lucide="trash-2"></i> Clear All Notifications
+            </button>
+          </div>
+
+          <div class="notification-container" id="notif-center-list">
+            <!-- Dynamic notifications injected by app.js -->
+          </div>
+        </section>
+
+
+        <!-- 10. HACKATHON JUDGING PITCH DASHBOARD -->
+        <section class="app-section" id="judging-section">
+          <div class="chart-header" style="margin-bottom: 25px;">
+            <h2>Why SmartPark AI? - Hackathon Presentation</h2>
+          </div>
+
+          <!-- Presentation Grid -->
+          <div class="judging-grid">
+            <div class="judging-card glass-panel bg-judging-problem">
+              <div class="judging-icon" style="background:#ef4444;"><i data-lucide="alert-octagon"></i></div>
+              <h3>The Problem Statement</h3>
+              <p style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.5;">Drivers waste an average of 15 minutes circling university campuses, retail malls, and city halls searching for vacant parking cells. This idle circling accounts for 30% of downtown urban traffic gridlocks, spikes greenhouse carbon emissions, increases fuel wastage, and blocks emergency responders.</p>
+            </div>
+
+            <div class="judging-card glass-panel bg-judging-solution">
+              <div class="judging-icon" style="background:#10b981;"><i data-lucide="check-circle-2"></i></div>
+              <h3>The Solution</h3>
+              <p style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.5;">SmartPark AI establishes an active **Campus Digital Twin** linked to simulated database streams. Drivers select their target building (e.g. Library) and receive real-time walk-optimised slot recommendations, instant QR entry tokens, and interactive walk path navigation routing overlays.</p>
+            </div>
+
+            <div class="judging-card glass-panel bg-judging-innovation">
+              <div class="judging-icon" style="background:#8b5cf6;"><i data-lucide="cpu"></i></div>
+              <h3>Innovation & Tech Stack</h3>
+              <p style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.5;">Built with modular vanilla HTML5/CSS3/JS, Chart.js, and Lucide icons. Key innovations include: **Voice Parking Assistant** (Speech API), **Smart Event Crowd Predictor**, **Emergency Vehicle prioritization gates**, and dynamic **CO2 reduction estimators**.</p>
+            </div>
+
+            <div class="judging-card glass-panel bg-judging-social">
+              <div class="judging-icon" style="background:#ec4899;"><i data-lucide="heart"></i></div>
+              <h3>Social & Environmental Impact</h3>
+              <p style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.5;">SmartPark AI empowers universities and smart municipalities to decrease search congestion by 35%, lower daily greenhouse carbon footprint by up to 2.4 Tons, save hundreds of gallons of fuel daily, and ensure ambulances reach target blocks instantly with priority lane routing.</p>
+            </div>
+          </div>
+
+          <!-- Architecture Visual Section -->
+          <div class="glass-panel" style="padding: 25px; margin-bottom: 25px;">
+            <h3 style="margin-bottom: 20px;">System Architecture Flow</h3>
+            <div class="judging-arch-diagram">
+              <div class="arch-node glass-panel bg-primary">Driver UI (HTML/CSS)</div>
+              <i data-lucide="arrow-right" style="color: var(--text-muted);"></i>
+              <div class="arch-node glass-panel bg-secondary">Voice Assistant (Speech API)</div>
+              <i data-lucide="arrow-right" style="color: var(--text-muted);"></i>
+              <div class="arch-node glass-panel bg-primary">AI Recs Engine (app.js)</div>
+              <i data-lucide="arrow-right" style="color: var(--text-muted);"></i>
+              <div class="arch-node glass-panel bg-secondary">Mock DB (LocalStorage)</div>
+              <i data-lucide="arrow-right" style="color: var(--text-muted);"></i>
+              <div class="arch-node glass-panel bg-primary">Campus Digital Twin Canvas</div>
+            </div>
+          </div>
+
+          <!-- Future Roadmap -->
+          <div class="glass-panel" style="padding: 25px;">
+            <h3>Future Development Scope</h3>
+            <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 5px; margin-bottom: 15px;">Our deployment roadmap extends SmartPark AI capabilities with hardware configurations:</p>
+            <ul style="color: var(--text-muted); font-size: 0.85rem; padding-left: 20px; display: flex; flex-direction: column; gap: 8px;">
+              <li>Integration with physical **IoT magnetic floor sensors** and ultrasonic overhead nodes.</li>
+              <li>Camera Feed **Computer Vision plate scanners** for automatic reservation validation.</li>
+              <li>Mobile Android & iOS native widgets using Flutter for turn-by-turn driving routing instructions.</li>
+              <li>Actual **Firebase FireStore / Firebase Cloud Messaging** implementation.</li>
+            </ul>
+          </div>
+        </section>
+
+
+        <!-- 11. ADMIN DASHBOARD -->
+        <section class="app-section" id="admin-section">
+          <div class="chart-header" style="margin-bottom: 25px;">
+            <h2>Administrator Command Center</h2>
+          </div>
+
+          <div class="admin-grid">
+            <!-- Slots Manager -->
+            <div class="admin-slots-manager glass-panel">
+              <h3>Live Parking Slots Management</h3>
+              <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 5px;">Select a slot cell below to toggle its status or simulate manual vehicle parking.</p>
+              
+              <div style="display: flex; gap: 10px; margin-top: 15px;">
+                <button class="glass-button" id="admin-toggle-out">Out-of-Order</button>
+                <button class="glass-button secondary" id="admin-toggle-clear">Force Vacate</button>
+              </div>
+
+              <div class="admin-slot-grid" id="admin-slots-container">
+                <!-- Generated in JS -->
+              </div>
+            </div>
+
+            <!-- Users Management -->
+            <div class="glass-panel" style="padding: 25px;">
+              <h3>Admin Simulator Controls</h3>
+              <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 5px; margin-bottom: 20px;">Use the mock operations below to trigger notification events, force congestion alerts, and run prediction calculations.</p>
+              
+              <div style="display: flex; flex-direction: column; gap: 12px;">
+                <button class="glass-button" id="admin-sim-shortage" style="width: 100%;">
+                  <i data-lucide="bell"></i> Force Space Shortage Alert
+                </button>
+                <button class="glass-button" id="admin-sim-traffic" style="width: 100%;">
+                  <i data-lucide="alert-triangle"></i> Force Traffic Congestion Alert
+                </button>
+                <button class="glass-button secondary" id="admin-sim-peak" style="width: 100%;">
+                  <i data-lucide="gauge"></i> Trigger Peak Hours Forecast
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Users List Table -->
+          <div class="glass-panel" style="margin-top: 25px; padding: 25px;">
+            <h3>Active Registered Users</h3>
+            <div class="app-table-container" style="margin-top: 15px;">
+              <table class="app-table" id="admin-users-table">
+                <thead>
+                  <tr>
+                    <th>User ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Account Role</th>
+                    <th>Reservations Count</th>
+                    <th>Eco Level</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-users-tbody">
+                  <!-- Injected via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- VOICE ASSISTANT FLOATING WIDGET -->
+    <div class="glass-panel" id="voice-assistant-panel">
+      <div class="voice-header">
+        <span style="font-weight: bold; font-size: 0.9rem; display: flex; align-items: center; gap: 6px;">
+          <i data-lucide="mic" style="color: var(--primary);"></i> AI Voice Assistant
+        </span>
+        <button id="voice-close-btn" style="background:none; border:none; color: var(--text-muted); cursor:pointer;">
+          <i data-lucide="x" style="width:16px;"></i>
+        </button>
+      </div>
+      <div class="voice-body">
+        <div class="mic-button" id="voice-mic-btn" title="Speak command">
+          <i data-lucide="mic"></i>
+        </div>
+        <div class="voice-transcript" id="voice-status-transcript">
+          Click the mic and speak a command, or type below.
+        </div>
+        <div class="form-group" style="width: 100%;">
+          <input type="text" id="voice-keyboard-input" class="glass-input" placeholder="Type command... (e.g. 'find my vehicle')">
+        </div>
+        <div class="voice-suggestion" id="voice-suggest-btn">
+          Try: "Find nearest parking"
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: QR CODE DISPLAY -->
+    <div class="app-modal" id="qr-modal">
+      <div class="modal-content glass-panel">
+        <div class="close-modal" id="qr-close-btn"><i data-lucide="x"></i></div>
+        <h3 style="margin-bottom: 10px; color: var(--secondary); text-align: center;">SmartPass QR Ticket</h3>
+        <p style="color: var(--text-muted); font-size: 0.85rem; text-align: center; margin-bottom: 20px;">Present this digital ticket at the campus barrier entry, exit, or parking validation scanners.</p>
+        
+        <div style="display: flex; justify-content: center; margin-bottom: 20px; background: white; padding: 15px; border-radius: var(--radius-md); max-width: 220px; margin-left: auto; margin-right: auto; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+          <canvas id="qr-pass-canvas" width="180" height="180"></canvas>
+        </div>
+
+        <div style="text-align: center; font-size: 0.9rem; font-weight: bold; margin-bottom: 10px;" id="qr-modal-slot">Slot: B12</div>
+        <div style="display: flex; flex-direction: column; gap: 5px; font-size: 0.8rem; color: var(--text-muted); text-align: center;">
+          <span id="qr-modal-plate">Plate: ABC-1234</span>
+          <span id="qr-modal-time">Expires in: 1 Hour</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: EMERGENCY OVERRIDE TRIGGERED -->
+    <div class="app-modal" id="emergency-override-modal">
+      <div class="modal-content glass-panel" style="border-color: var(--color-occupied); max-width: 500px; text-align: center;">
+        <div class="close-modal" id="emergency-modal-close"><i data-lucide="x"></i></div>
+        <div class="emergency-pulse-icon" style="margin: 0 auto 15px auto;">
+          <i data-lucide="shield-alert"></i>
+        </div>
+        <h3 style="color: var(--color-occupied); margin-bottom: 10px;">Emergency Route Override Activated</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;" id="emergency-modal-desc">
+          An emergency ambulance (AMB-78) is inbound to Block C. Systems are rerouting visitor entry and clearing pathways.
+        </p>
+        
+        <div style="background: rgba(255, 255, 255, 0.02); padding: 15px; border-radius: var(--radius-md); text-align: left; font-size: 0.85rem; border: 1px solid var(--border-glass); margin-bottom: 20px;">
+          <div style="font-weight: bold; margin-bottom: 5px; color: var(--primary);">System Priority Actions:</div>
+          <ul style="padding-left: 15px; color: var(--text-muted); display: flex; flex-direction: column; gap: 5px;">
+            <li>Calculating fastest route to target destination</li>
+            <li>Opening gate barrier A-1 automatically</li>
+            <li>Highlighting green route beacons on map</li>
+            <li>Pushed high-priority alerts to security teams</li>
+            <li><b>Clearing adjacent parking cells for safety clearance</b></li>
+          </ul>
+        </div>
+
+        <button class="glass-button" id="emergency-modal-ack" style="background: var(--color-occupied); border-color: var(--color-occupied); width: 100%;">
+          Acknowledge & Open Route
+        </button>
+      </div>
+    </div>
+
+    <!-- MODAL: FORGOT PASSWORD -->
+    <div class="app-modal" id="forgot-password-modal">
+      <div class="modal-content glass-panel">
+        <div class="close-modal" id="forgot-close-btn"><i data-lucide="x"></i></div>
+        <h3>Reset Password</h3>
+        <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 5px; margin-bottom: 20px;">Enter your registered email address below, and we will send you instructions to reset your password.</p>
+        <form id="forgot-password-form">
+          <div class="form-group" style="margin-bottom: 20px;">
+            <label for="forgot-email">Email Address</label>
+            <input type="email" id="forgot-email" class="glass-input" placeholder="name@university.edu" required>
+          </div>
+          <button type="submit" class="glass-button" style="width: 100%;">
+            Send Reset Instructions
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- GLOBAL TOAST NOTIFICATIONS WIDGET -->
+    <div class="toast-container" id="toast-container"></div>
+
+  </div>
+
+  <!-- Lucide icons package -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Main Application Script -->
+  <script src="app.js"></script>
+</body>
+</html>
